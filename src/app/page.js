@@ -225,8 +225,11 @@ export default function Home() {
     // KredX case studies prompt from here. The pages themselves are unlisted
     // rather than gated, so a shared direct link opens without the password —
     // this only asks visitors arriving through the portfolio, and the answer
-    // is remembered on the device until they clear site data.
-    if (!isExternal && url?.startsWith('/kredx') && localStorage.getItem('kredx_unlocked') !== '1') {
+    // is remembered on the device until they clear site data. Visitors who
+    // came in through a share link (src/proxy.js) aren't asked at all for the
+    // rest of their browser session.
+    const cameFromShareLink = document.cookie.split('; ').includes('portfolio_share=1');
+    if (!isExternal && url?.startsWith('/kredx') && !cameFromShareLink && localStorage.getItem('kredx_unlocked') !== '1') {
       e.preventDefault();
       setNdaTargetUrl(url);
       setIsNDAModalOpen(true);
