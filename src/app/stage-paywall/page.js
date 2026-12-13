@@ -360,10 +360,7 @@ function Strip({ items, path, kind }) {
 const SETUP = [
   ['Control', 'Last stable paywall'],
   ['Split', 'Even, control + 7 variants'],
-  ['Duration', '21 days'],
   ['Primary metric', 'Paywall conversion (paywall → checkout)'],
-  ['Guardrail', 'Checkout → trial start rate'],
-  ['Sample size', '~14k paywall visitors, ~1,750 per arm'],
 ];
 
 const RESULTS = [
