@@ -699,7 +699,7 @@ export default function StagePaywallPage() {
         </p>
         <p className={styles.p}>
           Refund requests were too few to compare across eight arms. So we ran a final two-arm test, with
-          about 1,500 conversions per arm: the winning paywall and checkout against the previous ones.
+          about 1,000 conversions per arm: the winning paywall and checkout against the previous ones.
           Refund requests fell from 38 to 16 per 1,000 trials.
         </p>
         <p className={styles.footnote}>
