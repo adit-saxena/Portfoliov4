@@ -27,7 +27,7 @@ const FACTS = [
 
 const METRICS = [
   { value: '+21%', label: 'Paywall conversion on the winning variant', accent: true },
-  { value: '−58%', label: 'Refund requests per 1,000 trials' },
+  { value: '−58%', label: 'Refund requests per 1,000 trials, after the test' },
   { value: '9', label: 'Paywall screens across 7 formulas' },
   { value: '13', label: 'Elements, in 6 groups' },
 ];
@@ -377,12 +377,13 @@ const RESULTS = [
   { value: '61.4% → 60.9%', label: 'Checkout → trial start, V7 vs control — held' },
 ];
 
-/* End to end: the last stable paywall + checkout against V7 + the Part 3
-   checkout. `good` marks the direction we wanted each one to move. */
+/* End to end: the Part 2 control against V7 + the Part 3 checkout. Refunds
+   are all users after the test, not per arm. `good` marks the direction we
+   wanted each one to move. */
 const FINAL = [
   { kpi: 'Paywall conversion', sub: 'Paywall → checkout', from: '18.4%', to: '22.3%', delta: '+21%', good: true },
-  { kpi: 'Checkout conversion', sub: 'Checkout → trial start', from: '64.2%', to: '62.8%', delta: '−1.4 pts', good: false },
-  { kpi: 'Refund requests', sub: 'Per 1,000 trials', from: '38', to: '16', delta: '−58%', good: true },
+  { kpi: 'Checkout conversion', sub: 'Checkout → trial start', from: '61.4%', to: '62.8%', delta: '+1.4 pts', good: true },
+  { kpi: 'Refund requests', sub: 'Per 1,000 trials, all users, after the test', from: '38', to: '16', delta: '−58%', good: true },
 ];
 
 export default function StagePaywallPage() {
@@ -672,7 +673,7 @@ export default function StagePaywallPage() {
       {/* ── 10 Final results ── */}
       <Section id="results" title="Where it landed">
         <p className={styles.p} style={{ marginBottom: 24 }}>
-          From the last stable paywall and checkout to V7 with the Part 3 checkout:
+          From the test&rsquo;s control to V7 with the Part 3 checkout:
         </p>
 
         <div className={p.final}>
@@ -691,9 +692,15 @@ export default function StagePaywallPage() {
         </div>
 
         <p className={styles.p}>
-          Going transparent cost a little at checkout, as expected — and far more than paid for itself.
-          More people crossed the paywall, nearly as many finished at checkout, and fewer asked for their
-          money back. Net, that&rsquo;s about 19% more trial starts per paywall visitor.
+          Going transparent cost a little at checkout during the test (61.4% to 60.9%), as expected, and
+          the Part 3 checkout won it back. More people crossed the paywall, and slightly more of them
+          finished at checkout. Net, that&rsquo;s about 24% more trial starts per paywall visitor (11.3% to
+          14.0%).
+        </p>
+        <p className={styles.p}>
+          Refunds weren&rsquo;t a test metric. Each arm saw too few refund requests to compare reliably, so
+          we tracked them across all users once the test ended: they fell from 38 to 16 per 1,000 trials.
+          That&rsquo;s a before and after reading, not a result attributed to any one variant.
         </p>
         <p className={styles.footnote}>
           Figures are rounded and indicative, shared within STAGE&rsquo;s confidentiality limits.
