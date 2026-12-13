@@ -291,11 +291,6 @@ const KIT = [
   },
 ];
 
-/* What each variant switched on, among the five elements that actually
-   varied. The other eight (₹1/7 days, cancel anytime, ₹199 anchor, no. of
-   shows, show from the ad, Neeraj video, library visual, HD) were on in all. */
-const TOGGLES = ['Offer today', 'Subscriber count', 'Download', 'Ad-free', 'Trial-days CTA'];
-
 const VARIANTS = [
   { id: 'V1', code: 'ABCDF1F2F4G2', on: [1, 1, 0, 1, 1], screens: ['pw-v1'], note: 'Urgency headline, three benefit tiles' },
   { id: 'V2', code: 'ABCDF1F2F4G2', on: [0, 1, 0, 1, 1], screens: ['pw-v2'], note: 'Library count leads instead of urgency' },
@@ -608,34 +603,6 @@ export default function StagePaywallPage() {
 
         <div className={p.label}>Nine screens, seven formulas — scroll →</div>
         <Strip items={VARIANTS} path={IMG} kind="Paywall" />
-
-        <div className={p.matrixWrap}>
-          <table className={p.matrix}>
-            <thead>
-              <tr>
-                <th>Variant</th>
-                {TOGGLES.map((t) => <th key={t}>{t}</th>)}
-                <th>Result</th>
-              </tr>
-            </thead>
-            <tbody>
-              {VARIANTS.map(({ id, on, win }) => (
-                <tr key={id} className={win ? p.rowWin : undefined}>
-                  <td>{id}</td>
-                  {on.map((v, i) => (
-                    <td key={TOGGLES[i]}>
-                      <span className={v ? p.on : p.off} aria-label={v ? 'on' : 'off'} />
-                    </td>
-                  ))}
-                  <td>{win && <span className={p.result}>Won</span>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className={styles.footnote}>
-          Only the five elements that changed are shown. The other eight were on in every variant.
-        </p>
       </Section>
 
       {/* ── 08 Paywall results ── */}
