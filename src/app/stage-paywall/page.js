@@ -698,9 +698,9 @@ export default function StagePaywallPage() {
           14.0%).
         </p>
         <p className={styles.p}>
-          Refund requests were too few to compare across eight arms. So we ran a final two-arm test: the
-          winning paywall and checkout against the previous ones. Refund requests fell from 38 to 16 per
-          1,000 trials.
+          Refund requests were too few to compare across eight arms. So we ran a final two-arm test, with
+          about 1,500 conversions per arm: the winning paywall and checkout against the previous ones.
+          Refund requests fell from 38 to 16 per 1,000 trials.
         </p>
         <p className={styles.footnote}>
           Figures are rounded and indicative, shared within STAGE&rsquo;s confidentiality limits.
