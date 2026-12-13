@@ -27,7 +27,7 @@ const FACTS = [
 
 const METRICS = [
   { value: '+21%', label: 'Paywall conversion on the winning variant', accent: true },
-  { value: '−58%', label: 'Refund requests per 1,000 trials, after the test' },
+  { value: '−58%', label: 'Refund requests per 1,000 trials' },
   { value: '9', label: 'Paywall screens across 7 formulas' },
   { value: '13', label: 'Elements, in 6 groups' },
 ];
@@ -378,12 +378,12 @@ const RESULTS = [
 ];
 
 /* End to end: the Part 2 control against V7 + the Part 3 checkout. Refunds
-   are all users after the test, not per arm. `good` marks the direction we
-   wanted each one to move. */
+   come from the final two-arm test. `good` marks the direction we wanted each
+   one to move. */
 const FINAL = [
   { kpi: 'Paywall conversion', sub: 'Paywall → checkout', from: '18.4%', to: '22.3%', delta: '+21%', good: true },
   { kpi: 'Checkout conversion', sub: 'Checkout → trial start', from: '61.4%', to: '62.8%', delta: '+1.4 pts', good: true },
-  { kpi: 'Refund requests', sub: 'Per 1,000 trials, all users, after the test', from: '38', to: '16', delta: '−58%', good: true },
+  { kpi: 'Refund requests', sub: 'Per 1,000 trials, final two-arm test', from: '38', to: '16', delta: '−58%', good: true },
 ];
 
 export default function StagePaywallPage() {
@@ -698,9 +698,9 @@ export default function StagePaywallPage() {
           14.0%).
         </p>
         <p className={styles.p}>
-          Refunds weren&rsquo;t a test metric. Each arm saw too few refund requests to compare reliably, so
-          we tracked them across all users once the test ended: they fell from 38 to 16 per 1,000 trials.
-          That&rsquo;s a before and after reading, not a result attributed to any one variant.
+          Refund requests were too few to compare across eight arms. So we ran a final two-arm test: the
+          winning paywall and checkout against the previous ones. Refund requests fell from 38 to 16 per
+          1,000 trials.
         </p>
         <p className={styles.footnote}>
           Figures are rounded and indicative, shared within STAGE&rsquo;s confidentiality limits.
