@@ -16,43 +16,53 @@ export default function WorkNew({
   PageUrl,
   backgroundColor,
   onClick,
+  index = 0,
   isExternal = false, // default: internal
 }) {
   const isVideo = Url?.toLowerCase().endsWith('.webm');
+  const number = String(index + 1).padStart(2, '0');
 
   const content = (
-    <div className={styles.outerbox}>
+    <div className={styles.outerbox} style={{ '--proj': backgroundColor }}>
       {/* 1. Visual Container */}
       <div className={styles.visualContainer} style={{ backgroundColor }}>
-        {isVideo ? (
-          <video
-            src={Url}
-            autoPlay
-            loop
-            muted
-            playsInline
-          />
-        ) : (
-          <Image
-            src={Url}
-            alt="Project Visual"
-            layout="fill"
-            objectFit="cover"
-          />
-        )}
+        <div className={styles.visualMedia}>
+          {isVideo ? (
+            <video
+              src={Url}
+              autoPlay
+              loop
+              muted
+              playsInline
+            />
+          ) : (
+            <Image
+              src={Url}
+              alt="Project Visual"
+              fill
+              sizes="(max-width: 700px) 90vw, 70vw"
+              style={{ objectFit: 'cover' }}
+            />
+          )}
+        </div>
+
+        {/* Stickers on the cover */}
+        <span className={styles.indexBadge} aria-hidden="true">{number}</span>
+        <span className={styles.cornerArrow} aria-hidden="true">↗</span>
       </div>
 
       {/* Info Container */}
       <div className={styles.infoContainer}>
         {/* 2. Project Title */}
-        <h2 className={styles.projectName} style={{ color: backgroundColor }}>
+        <h2 className={styles.projectName}>
+          <span className={styles.projectDot} style={{ backgroundColor }} aria-hidden="true" />
           {Tag1 === "Internship" || !ProjectName ? (ProjectName || "Project") : ProjectName}
         </h2>
 
         {/* Right Column: OneLiner, Description, Tags */}
         <div className={styles.projectDetails}>
           {/* 3. One-Liner */}
-          <h3 className={styles.oneLiner} style={{ color: backgroundColor }}>
+          <h3 className={styles.oneLiner}>
             {OneLiner}
           </h3>
 
@@ -63,9 +73,9 @@ export default function WorkNew({
 
           {/* 5. Tags */}
           <div className={styles.tagrow}>
-            {Tag1 && <Tags Text={Tag1} />}
-            {Tag2 && <Tags Text={Tag2} />}
-            {Tag3 && <Tags Text={Tag3} />}
+            {Tag1 && <Tags Text={Tag1} tone={index} />}
+            {Tag2 && <Tags Text={Tag2} tone={index + 1} />}
+            {Tag3 && <Tags Text={Tag3} tone={index + 2} />}
           </div>
         </div>
       </div>
@@ -73,11 +83,11 @@ export default function WorkNew({
   );
 
   return isExternal ? (
-    <a href={PageUrl} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+    <a href={PageUrl} target="_blank" rel="noopener noreferrer" onClick={onClick} className={styles.cardLink} data-cursor="Open ↗">
       {content}
     </a>
   ) : (
-    <Link href={PageUrl} onClick={onClick}>
+    <Link href={PageUrl} onClick={onClick} className={styles.cardLink} data-cursor="View ↗">
       {content}
     </Link>
   );

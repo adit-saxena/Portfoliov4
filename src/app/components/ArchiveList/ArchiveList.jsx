@@ -21,11 +21,12 @@ export default function ArchiveList({ projects }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.row}
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        style={{ '--row': project.backgroundColor }}
+                        data-cursor="Open ↗"
+                        initial={{ opacity: 0, x: -40 }}
+                        whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: i * 0.05 }}
-                        whileHover={{ x: 10, backgroundColor: 'rgba(0,0,0,0.02)' }}
+                        transition={{ type: 'spring', stiffness: 140, damping: 16, delay: i * 0.08 }}
                     >
                         <div className={styles.colThumb}>
                             <div className={styles.thumbWrapper}>

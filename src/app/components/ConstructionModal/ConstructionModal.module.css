@@ -4,83 +4,107 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: rgba(22, 19, 15, 0.55);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 2000;
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
 }
 
 .modal {
-    background-color: white;
+    background-color: var(--cream);
     padding: 3rem;
-    border-radius: 1.5rem;
+    border-radius: 28px;
     max-width: 500px;
     width: 90%;
     position: relative;
     text-align: center;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-    border: 1px solid #eee;
+    border: 2.5px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--ink);
+    font-family: var(--font-body-stack);
 }
 
 .closeButton {
     position: absolute;
-    top: 1rem;
-    right: 1.5rem;
-    background: none;
-    border: none;
-    font-size: 2rem;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    font-size: 1.5rem;
     cursor: pointer;
-    color: #999;
-    transition: color 0.2s;
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: transform 0.35s var(--ease-bounce), background-color 0.2s ease;
     line-height: 1;
 }
 
 .closeButton:hover {
-    color: #333;
+    background: var(--lime);
+    transform: rotate(90deg);
 }
 
+/* Hazard-tape placeholder */
 .illustration {
     width: 200px;
     height: 200px;
-    background-color: #f9f9f9;
-    /* Placeholder */
-    border: 2px dashed #ddd;
-    border-radius: 1rem;
+    background: repeating-linear-gradient(-45deg, var(--sun) 0 18px, var(--ink) 18px 36px);
+    border: 2.5px solid var(--ink);
+    border-radius: 20px;
     margin: 0 auto 2rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #bbb;
-    font-size: 0.9rem;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.illustration span {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 6px 10px;
 }
 
 .title {
-    font-size: 1.8rem;
+    font-family: var(--font-display-stack);
+    font-size: 2rem;
     font-weight: 800;
+    letter-spacing: -0.03em;
     margin-bottom: 0.5rem;
-    color: #222;
+    color: var(--ink);
 }
 
 .message {
     font-size: 1rem;
-    color: #666;
+    color: var(--ink-soft);
     line-height: 1.6;
     margin-bottom: 2rem;
 }
 
 .primaryButton {
-    background-color: #222;
-    color: white;
+    background-color: var(--lime);
+    color: var(--ink);
     padding: 0.8rem 2rem;
-    border-radius: 2rem;
-    border: none;
-    font-weight: 600;
+    border-radius: 999px;
+    border: 2.5px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    font-family: var(--font-display-stack);
+    font-weight: 800;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s;
 }
 
 .primaryButton:hover {
-    background-color: black;
+    background-color: var(--pink);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
 }

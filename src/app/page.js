@@ -7,6 +7,8 @@ import Hero from './components/hero';
 import Link from 'next/link'; // Added Link import
 import styles from './page.module.css';
 import dynamic from 'next/dynamic';
+import Marquee from './components/fun/Marquee';
+import { Sparkle, Burst, Smiley, Heart } from './components/fun/Shapes';
 
 // Dynamic imports with loading states as per edit
 const Footer = dynamic(() => import('./components/Footer/footer2'), { loading: () => <p>Loading Footer...</p> });
@@ -143,6 +145,34 @@ const ancientProjects = [
   }
 ];
 
+// Every tag the main projects carry, once each — feeds the ticker bands
+const marqueeTags = [...new Set(mainProjects.flatMap((p) => [p.Tag1, p.Tag2, p.Tag3]).filter(Boolean))];
+
+/* Section heading with a spinning star and a squiggle that draws itself in */
+function SectionHeading({ children, star = 'var(--lime)', line = 'var(--pink)' }) {
+  return (
+    <h2 className={styles.subHeading}>
+      <Sparkle size={40} color={star} className={`fun-spin ${styles.subHeadingStar}`} />
+      <span className={styles.subHeadingText}>
+        {children}
+        <svg className={styles.subHeadingLine} viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+          <motion.path
+            d="M4 14 C30 2, 50 2, 76 13 S124 24, 150 13 S198 2, 224 13 S272 24, 296 12"
+            fill="none"
+            stroke={line}
+            strokeWidth="6"
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.9, ease: 'easeInOut', delay: 0.15 }}
+          />
+        </svg>
+      </span>
+    </h2>
+  );
+}
+
 export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
   const [isConstructionModalOpen, setIsConstructionModalOpen] = useState(false); // Added state for Construction Modal
@@ -172,7 +202,7 @@ export default function Home() {
           zIndex: '99999',
           backdropFilter: 'blur(20px) brightness(1.03)',
           WebkitBackdropFilter: 'blur(20px) brightness(1.03)',
-          background: 'rgba(255,255,255,0.55)',
+          background: 'rgba(255,246,232,0.6)',
           opacity: '1',
           transition: 'opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1)',
           pointerEvents: 'none',
@@ -253,10 +283,6 @@ export default function Home() {
     <div className={styles.container}>
       {isLoading && <Loader />}
 
-      <motion.div className={styles["aurora-container"]} initial={{ opacity: 0 }}
-        animate={{ opacity: 0.02 }} transition={{ duration: 0.4 }}>
-      </motion.div>
-
       <Header />
       <Hero />
       <section className={styles.work}>
@@ -283,31 +309,46 @@ export default function Home() {
             >
               <WorkNew
                 {...project}
+                index={index}
                 onClick={(e) => handleProjectClick(e, project.PageUrl, project.isExternal, project.ProjectName)} // Updated onClick
               />
             </motion.div>
           </AnimatedCard>
         ))}
+      </section>
 
+      {/* Two ticker bands crossing over each other */}
+      <div className={styles.marqueeStack} aria-hidden="true">
+        <Marquee items={marqueeTags} bg="var(--lime)" starColor="var(--pink)" rotate={-3.5} duration={34} />
+        <Marquee items={marqueeTags} bg="var(--ink)" color="var(--cream)" starColor="var(--lime)" rotate={2.5} duration={40} reverse className={styles.marqueeBack} />
+        <Smiley size={86} className={`${styles.marqueeSmiley} fun-spin`} />
+      </div>
+
+      <section className={styles.work}>
         {/* Section: Beyond Design */}
         <div className={styles.sectionWrapper}>
-          <h2 className={styles.subHeading}>Building Beyond Design</h2>
+          <SectionHeading star="var(--lime)" line="var(--pink)">Building Beyond Design</SectionHeading>
           <div className={styles.secondaryGrid}>
             {sideProjects.map((project, index) => (
               // Removed AnimatedCard wrapper as per edit
               <SideProjectCard
                 key={project.ProjectName} // Changed key to ProjectName for consistency
                 {...project}
+                index={index}
                 onClick={(e) => handleProjectClick(e, project.PageUrl, project.isExternal, project.ProjectName)} // Updated onClick
               />
             ))}
+            <Burst size={92} color="var(--sun)" className={`${styles.gridBurst} fun-spin`} />
           </div>
         </div>
 
         {/* Section: The Archive Bin (List Layout) */}
         <div className={styles.sectionWrapper}>
-          <h2 className={styles.subHeading}>The Archive Bin</h2>
-          <ArchiveList projects={ancientProjects} />
+          <SectionHeading star="var(--pink)" line="var(--blue)">The Archive Bin</SectionHeading>
+          <div className={styles.archiveWrap}>
+            <Heart size={54} className={`${styles.archiveHeart} fun-pulse`} />
+            <ArchiveList projects={ancientProjects} />
+          </div>
         </div>
 
 

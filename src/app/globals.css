@@ -1,17 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+/* ============================================================
+   Global theme — "neo-brutalist pop"
+   Warm cream paper, ink outlines, hard offset shadows and a
+   loud accent palette. Fonts come from next/font in layout.js.
+   ============================================================ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Paper & ink */
+  --cream: #fff6e8;
+  --paper: #fffdf8;
+  --ink: #16130f;
+  --ink-soft: #4a4339;
+  --ink-mute: #7a7166;
 
-/* Always force light background — dark mode handled per-component */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ffffff;
-    --foreground: #171717;
-  }
+  /* Pop palette */
+  --lime: #d4ff4f;
+  --pink: #ff6fae;
+  --orange: #ff8a3d;
+  --blue: #4a5cff;
+  --lilac: #c4b0ff;
+  --sun: #ffd23f;
+  --mint: #6ee7b7;
+  --sky: #8fd8ff;
+
+  /* Type */
+  --font-display-stack: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body-stack: var(--font-body), "Space Grotesk", system-ui, sans-serif;
+  --font-serif-stack: var(--font-serif), "Instrument Serif", Georgia, serif;
+
+  /* Shape */
+  --stroke: 2px solid var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-lg: 10px 10px 0 var(--ink);
+  --radius: 22px;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --background: var(--cream);
+  --foreground: var(--ink);
 }
 
 html,
@@ -23,10 +48,24 @@ body {
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: "Space Grotesk", sans-serif;
+  background-color: var(--background);
+  /* Dotted paper */
+  background-image: radial-gradient(rgba(22, 19, 15, 0.13) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  font-family: var(--font-body-stack);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Film-grain overlay — sits above everything, never catches clicks */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 body > main {
@@ -42,4 +81,169 @@ body > main {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Chunky scrollbar */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--cream);
+    border-left: 2px solid var(--ink);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--pink);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--lime);
+  }
+}
+
+/* ── Animation utilities for the decorative props ─────────── */
+.fun-spin {
+  animation: fun-spin 14s linear infinite;
+}
+
+.fun-spin-fast {
+  animation: fun-spin 6s linear infinite;
+}
+
+.fun-spin-rev {
+  animation: fun-spin 18s linear infinite reverse;
+}
+
+.fun-float {
+  animation: fun-float 5s ease-in-out infinite;
+}
+
+.fun-float-slow {
+  animation: fun-float 8s ease-in-out infinite;
+}
+
+.fun-wobble {
+  animation: fun-wobble 3.2s ease-in-out infinite;
+}
+
+.fun-bounce {
+  animation: fun-bounce 1.6s var(--ease-bounce) infinite;
+}
+
+.fun-twinkle {
+  animation: fun-twinkle 2.4s ease-in-out infinite;
+}
+
+.fun-pulse {
+  animation: fun-pulse 1.2s ease-in-out infinite;
+}
+
+.fun-blob {
+  border: 2.5px solid var(--ink);
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  animation: fun-blob 9s ease-in-out infinite, fun-spin 30s linear infinite;
+}
+
+@keyframes fun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fun-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(calc(var(--r, 0deg) + 6deg));
+  }
+}
+
+@keyframes fun-wobble {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes fun-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes fun-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(0.55) rotate(45deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes fun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes fun-blob {
+  0%,
+  100% {
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  }
+
+  33% {
+    border-radius: 63% 37% 42% 58% / 56% 61% 39% 44%;
+  }
+
+  66% {
+    border-radius: 37% 63% 55% 45% / 62% 38% 62% 38%;
+  }
+}
+
+/* Motion off for people who asked for it — every infinite prop stops */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

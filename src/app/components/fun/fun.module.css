@@ -1,0 +1,219 @@
+/* ── Scroll progress ─────────────────────────────────────── */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  z-index: 3000;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--lime), var(--sun) 25%, var(--orange) 45%, var(--pink) 65%, var(--lilac) 82%, var(--blue));
+  border-bottom: 1.5px solid var(--ink);
+  pointer-events: none;
+}
+
+/* ── Cursor follower ─────────────────────────────────────── */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 9500;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.cursorInner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display-stack);
+  font-weight: 800;
+  font-size: 0;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    width 0.35s var(--ease-bounce),
+    height 0.35s var(--ease-bounce),
+    background-color 0.2s ease,
+    font-size 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.cursorHover .cursorInner {
+  width: 58px;
+  height: 58px;
+  background: rgba(212, 255, 79, 0.45);
+}
+
+.cursorLabel .cursorInner {
+  width: 96px;
+  height: 96px;
+  background: var(--lime);
+  font-size: 15px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.cursorPressed .cursorInner {
+  width: 24px;
+  height: 24px;
+}
+
+.cursorLabel.cursorPressed .cursorInner {
+  width: 84px;
+  height: 84px;
+}
+
+/* ── Click sparkles ──────────────────────────────────────── */
+.burstLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9400;
+  overflow: hidden;
+}
+
+.burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.spark {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  background: var(--c);
+  border: 1.5px solid var(--ink);
+  animation: spark 0.75s cubic-bezier(0.15, 0.8, 0.3, 1) forwards;
+}
+
+.spark_dot {
+  border-radius: 50%;
+}
+
+.spark_square {
+  border-radius: 2px;
+}
+
+.spark_star {
+  border: none;
+  width: 14px;
+  height: 14px;
+  left: -7px;
+  top: -7px;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+.spark_tri {
+  border: none;
+  width: 12px;
+  height: 12px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+@keyframes spark {
+  0% {
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* ── Marquee ─────────────────────────────────────────────── */
+.marquee {
+  width: 110vw;
+  margin-left: -5vw;
+  overflow: hidden;
+  border-top: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  padding: 14px 0;
+  position: relative;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee linear infinite;
+}
+
+.marquee:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.marqueeGroup {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  font-family: var(--font-display-stack);
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Spinning badge ──────────────────────────────────────── */
+.badge {
+  position: relative;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.badgeRim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.badgeText {
+  font-family: var(--font-display-stack);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badgeCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

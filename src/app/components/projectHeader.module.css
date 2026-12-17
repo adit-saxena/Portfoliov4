@@ -4,39 +4,33 @@
   left: 0;
   right: 0;
   z-index: 50;
-  /* Offset to sit right of sidebar on desktop */
-  padding: 0.75rem 1.75rem 0.75rem 1.75rem;
+  padding: 18px 4vw;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  height: 3.5rem;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-@media (min-width: 768px) {
-  .header {
-    left: 15rem; /* matches sidebar width */
-  }
+  background: transparent;
+  pointer-events: none;
 }
 
 .resumeBtn {
+  pointer-events: auto;
   display: flex;
   align-items: center;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-display-stack);
+  font-weight: 800;
   font-size: 1rem;
-  color: #000;
-  border: #000 solid 1px;
-  border-radius: 48px;
-  padding: 10px 24px;
+  color: var(--ink);
+  background: var(--lime);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 10px 22px;
   text-decoration: none;
-  transition: ease-in-out 0.2s;
+  transition: transform 0.3s var(--ease-bounce), background-color 0.2s ease, box-shadow 0.15s ease;
 }
 
 .resumeBtn:hover {
-  background-color: rgba(0, 0, 0, 1);
-  color: #fff;
-  border: #000 solid 1px;
+  background-color: var(--pink);
+  transform: rotate(-3deg) scale(1.06);
+  box-shadow: 5px 5px 0 var(--ink);
 }

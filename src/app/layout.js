@@ -1,54 +1,52 @@
 // src/app/layout.js
-import { Geist, Geist_Mono } from "next/font/google"; // Corrected import name
+import { Bricolage_Grotesque, Instrument_Serif, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 import Script from 'next/script'; // Import the Script component
+import FunLayer from './components/fun/FunLayer';
 // import Clarity from '@microsoft/clarity';
 
-const geistSans = Geist({
-
-  variable: "--font-geist-sans",
-
+// Display face — chunky, slightly wonky grotesque for headings and stickers
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
-
+  axes: ["opsz", "wdth"],
+  display: "swap",
 });
 
-
-
-const geistMono = Geist_Mono({
-
-  variable: "--font-geist-mono",
-
+// Accent face — italic serif for the little asides ("only to end up...")
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
   subsets: ["latin"],
-
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
-
-
-
+// Body face — kept from the previous theme
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata = {
   title: "Portfolio | Adit Saxena",
   description: "Converting Complex Workflows Into Intuitive Experiences",
 };
 
+export const viewport = {
+  themeColor: "#fff6e8",
+};
+
 export default function RootLayout({ children }) {
   const clarityProjectId = "q3rubtkacg";
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${bricolage.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-        {/* Archivo — the Modernist design system used by the TReDS case study */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
           rel="stylesheet"
@@ -60,9 +58,11 @@ export default function RootLayout({ children }) {
           }
         `}</style>
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>
         {children}
 
+        {/* Site-wide animated props: scroll progress, cursor follower, click sparkles */}
+        <FunLayer />
 
         {/* Add the Clarity script using next/script */}
         <Script id="microsoft-clarity-init" strategy="afterInteractive" defer>

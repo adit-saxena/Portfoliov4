@@ -1,19 +1,18 @@
 .text-type {
   display: inline-block;
   white-space: pre-wrap;
-  font-family: "Plus Jakarta Sans", sans-serif;
-
-
+  font-family: var(--font-display-stack);
   font-size: 1.6rem;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   margin-bottom: 0px;
-
 }
 
 .text-type__cursor {
-  margin-left: 0.25rem;
+  margin-left: 0.15rem;
   display: inline-block;
   opacity: 1;
+  color: var(--pink);
 }
 
 .text-type__cursor--hidden {

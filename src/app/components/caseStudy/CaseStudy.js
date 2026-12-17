@@ -1,13 +1,53 @@
 "use client";
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { motion, useInView, animate } from 'framer-motion';
 import styles from './caseStudy.module.css';
+import { Sparkle, Squiggle, Burst, Asterisk, Ring } from '../fun/Shapes';
 
 export { styles };
 
 // Lets <Section> look its number and label up from the page's section list,
 // so the nav and the kickers can't drift apart.
 const SectionsContext = createContext([]);
+
+/* ── A figure that counts up the first time it scrolls into view. Only plain
+   "prefix · number · suffix" values animate (−56%, 4M+, ~83%); anything else,
+   like "18.4% → 22.3%", is shown as written. The final value is what renders
+   on the server, so nothing is lost without JavaScript. ── */
+const COUNTABLE = /^([^\d]*?)(\d+(?:\.\d+)?)([^\d]*)$/;
+
+function CountUp({ value }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const [text, setText] = useState(value);
+  const match = typeof value === 'string' ? value.match(COUNTABLE) : null;
+
+  useEffect(() => {
+    if (!match || !inView) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const [, pre, num, post] = match;
+    const target = parseFloat(num);
+    const decimals = (num.split('.')[1] || '').length;
+    const controls = animate(0, target, {
+      duration: 1.3,
+      ease: [0.2, 0.8, 0.2, 1],
+      onUpdate: (v) => setText(`${pre}${v.toFixed(decimals)}${post}`),
+    });
+    return () => controls.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView, value]);
+
+  return <span ref={ref}>{text}</span>;
+}
+
+/* Shared scroll-in for blocks inside the prose column */
+const reveal = {
+  initial: { opacity: 0, y: 36 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { type: 'spring', stiffness: 110, damping: 18 },
+};
 
 /* ── A framed screenshot with a caption and click-to-zoom ── */
 export function Figure({ src, alt, caption, className, narrow }) {
@@ -153,6 +193,13 @@ export function CaseStudy({
           </div>
 
           <header className={styles.header}>
+            {/* Decorative stickers in the header's right gutter */}
+            <div className={styles.headerProps} aria-hidden="true">
+              <Sparkle size={78} color="var(--lime)" className={`${styles.hp1} fun-spin`} />
+              <Ring size={46} color="var(--accent)" className={`${styles.hp2} fun-float`} />
+              <Asterisk size={40} color="var(--pink)" className={`${styles.hp3} fun-spin-fast`} />
+              <Squiggle width={110} color="var(--accent)" className={`${styles.hp4} fun-float-slow`} />
+            </div>
             <div className={styles.eyebrow}>{eyebrow}</div>
             <h1 className={styles.title}>{title}</h1>
             <p className={styles.standfirst}>{standfirst}</p>
@@ -180,11 +227,18 @@ export function CaseStudy({
 
           {metrics && (
             <section className={styles.metrics}>
-              {metrics.map(({ value, label, accent: lead }) => (
-                <div key={label}>
-                  <div className={`${styles.metricValue} ${lead ? styles.metricValueAccent : ''}`}>{value}</div>
+              {metrics.map(({ value, label, accent: lead }, i) => (
+                <motion.div
+                  key={label}
+                  className={lead ? styles.metricLead : undefined}
+                  initial={{ opacity: 0, y: 40, rotate: i % 2 ? 6 : -6 }}
+                  whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ type: 'spring', stiffness: 160, damping: 14, delay: i * 0.08 }}
+                >
+                  <div className={`${styles.metricValue} ${lead ? styles.metricValueAccent : ''}`}><CountUp value={value} /></div>
                   <div className={styles.metricLabel}>{label}</div>
-                </div>
+                </motion.div>
               ))}
             </section>
           )}
@@ -195,7 +249,10 @@ export function CaseStudy({
 
           <footer className={styles.footer}>
             <Link href="/" className={styles.backLink}>← Back</Link>
-            <Link href={next.href} className={styles.nextLink}>{next.label}</Link>
+            <Link href={next.href} className={styles.nextLink}>
+              <Sparkle size={22} color="var(--lime)" stroke={5} className={styles.nextStar} />
+              {next.label}
+            </Link>
           </footer>
         </div>
       </div>
@@ -206,22 +263,23 @@ export function CaseStudy({
 export function Section({ id, title, kicker, children }) {
   const section = useContext(SectionsContext).find((s) => s.id === id);
   return (
-    <section id={id}>
+    <motion.section id={id} {...reveal}>
       <div className={styles.sectionKicker}>{kicker || `${section.num} — ${section.label}`}</div>
       <h2 className={styles.sectionTitle}>{title}</h2>
       {children}
-    </section>
+    </motion.section>
   );
 }
 
 /* ── One line said loudly, with a quieter note under it ── */
 export function Statement({ label, quote, note }) {
   return (
-    <div className={styles.statement}>
+    <motion.div className={styles.statement} {...reveal}>
+      <Sparkle size={56} color="var(--lime)" className={`${styles.statementStar} fun-spin`} />
       {label && <div className={styles.statementLabel}>{label}</div>}
       <div className={styles.statementQuote}>{quote}</div>
       {note && <p className={styles.statementNote}>{note}</p>}
-    </div>
+    </motion.div>
   );
 }
 
@@ -231,6 +289,7 @@ export function Options({ items }) {
     <div className={styles.options}>
       {items.map(({ label, title, meta, body, shipped }) => (
         <div className={`${styles.option} ${shipped ? styles.optionShipped : ''}`} key={title}>
+          {shipped && <Burst size={54} color="var(--lime)" className={`${styles.optionBurst} fun-spin`} />}
           <div className={`${styles.optionLabel} ${shipped ? styles.optionLabelShipped : ''}`}>{label}</div>
           <h4 className={styles.optionTitle}>{title}</h4>
           {meta && <p className={styles.optionMeta}>{meta}</p>}
@@ -266,7 +325,7 @@ export function Stats({ items, cols }) {
     >
       {items.map(({ value, label }) => (
         <div key={label}>
-          <div className={styles.metricValue}>{value}</div>
+          <div className={styles.metricValue}><CountUp value={value} /></div>
           <div className={styles.metricLabel}>{label}</div>
         </div>
       ))}

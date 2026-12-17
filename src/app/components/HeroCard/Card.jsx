@@ -1,65 +1,71 @@
 import { motion } from "framer-motion";
 import "./Card.css";
 
+const INK = "#16130f";
+
 export default function Card({
   bgColor = "#EADAF8",
   image,
   text,
   rotation = 0,
+  tape = "var(--sun)",
+  floatDelay = 0,
 }) {
-  // Calculate x-offset based on rotation (so the shadow falls consistently straight down relative to the viewport)
-  // Assuming the light source is directly above. If card is rotated left (negative), shadow goes slightly right (positive X).
-  const angleInRadians = rotation * (Math.PI / 180);
-  const depth = 8;
-  const hoverDepth = 14;
-
-  // Calculate relative X/Y offsets so the shadow always falls straight down
-  const xOffset = -Math.sin(angleInRadians) * depth;
-  const yOffset = Math.cos(angleInRadians) * depth;
-
-  const hoverXOffset = -Math.sin(angleInRadians) * hoverDepth;
-  const hoverYOffset = Math.cos(angleInRadians) * hoverDepth;
+  // Box-shadow offsets live in the card's rotated frame, so counter-rotate
+  // them: the hard shadow then always falls straight down-right on screen.
+  const dragTilt = rotation > 0 ? -6 : 6;
+  const shadowAt = (d, deg) => {
+    const a = deg * (Math.PI / 180);
+    const x = Math.cos(a) * d + Math.sin(a) * d;
+    const y = Math.cos(a) * d - Math.sin(a) * d;
+    return `${x.toFixed(1)}px ${y.toFixed(1)}px 0px ${INK}`;
+  };
 
   return (
-    <motion.div
-      className="card"
-
-      // 'animate' defines the component's default, non-hovered state.
-      animate={{
-        rotate: rotation,
-        zIndex: 0,
-        boxShadow: `${xOffset}px ${yOffset}px 0px rgba(0, 0, 0, 0.12), ${xOffset}px ${yOffset + 2}px 20px rgba(0, 0, 0, 0.08)`,
-      }}
-
-      // 'whileHover' defines the state to animate to during a hover.
-      whileHover={{
-        y: -6,
-        scale: 1.03,
-        boxShadow: `${hoverXOffset}px ${hoverYOffset}px 0px rgba(0, 0, 0, 0.12), ${hoverXOffset}px ${hoverYOffset + 4}px 30px rgba(0, 0, 0, 0.08)`,
-        // We include 'rotate' here to ensure it's maintained during the hover animation.
-        rotate: 0,
-        zIndex: 100
-      }}
-
-      // A single transition prop controls the animation's timing and feel.
-      transition={{ type: "spring", stiffness: 260, damping: 20 }}
-
-      // The conflicting 'transform' property has been removed from the style prop.
-      style={{
-        backgroundColor: bgColor,
-      }}
-    >
-      <div
-        className="card-image"
+    // The wrapper bobs on its own clock; the card inside can be dragged around
+    <div className="card-float" style={{ animationDelay: `${floatDelay}s` }}>
+      <motion.div
+        className="card"
+        drag
+        dragSnapToOrigin
+        dragElastic={0.7}
+        dragTransition={{ bounceStiffness: 260, bounceDamping: 14 }}
+        animate={{
+          rotate: rotation,
+          zIndex: 0,
+          boxShadow: shadowAt(7, rotation),
+        }}
+        whileHover={{
+          y: -8,
+          scale: 1.05,
+          boxShadow: shadowAt(12, 0),
+          rotate: 0,
+          zIndex: 100,
+        }}
+        whileDrag={{
+          scale: 1.14,
+          rotate: dragTilt,
+          zIndex: 200,
+          boxShadow: shadowAt(18, dragTilt),
+        }}
+        transition={{ type: "spring", stiffness: 260, damping: 18 }}
         style={{
-          backgroundImage: image ? `url(${image})` : "none",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundColor: bgColor,
+          "--tape": tape,
         }}
       >
-        {!image && "IMAGE"}
-      </div>
-      <p className="card-text">{text}</p>
-    </motion.div>
+        <div
+          className="card-image"
+          style={{
+            backgroundImage: image ? `url(${image})` : "none",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
+          {!image && "IMAGE"}
+        </div>
+        <p className="card-text">{text}</p>
+      </motion.div>
+    </div>
   );
 }
