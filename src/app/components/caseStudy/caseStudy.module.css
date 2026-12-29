@@ -24,7 +24,7 @@
   --rule-soft: #eeecea;
   --mat: #f2f0ee;
 
-  --font: 'Archivo', system-ui, sans-serif;
+  --font: var(--font-archivo), 'Archivo', system-ui, sans-serif;
 
   background: var(--ground);
   color: var(--ink);

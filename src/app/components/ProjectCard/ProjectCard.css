@@ -1,6 +1,6 @@
 /* Basic styling for the card container */
 .project-card {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
   border-radius: 32px;
   overflow: hidden;
   background-color: #f8f8f8;

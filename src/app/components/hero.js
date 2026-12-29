@@ -4,40 +4,14 @@ import { motion } from 'framer-motion';
 import TextType from './TextType/TextType.jsx';
 import Card from './HeroCard/Card.jsx';
 
-const containerVariants = {
-  hidden: { opacity: 1 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.3, // controls delay between children
-      when: "beforeChildren",
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-};
-
 export default function Hero() {
   return (
     <div>
-      <motion.div
-        className={styles.hero}
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
+      <div className={styles.hero}>
         {/* 1. Link */}
         <motion.a
           href="/kredx-express"
-          variants={itemVariants}
-          className={styles.cuttochase}
+          className={`${styles.cuttochase} ${styles.fadeUp}`}
           whileHover={{
             scale: 1.1,
             transition: { duration: 0.2 },
@@ -48,19 +22,16 @@ export default function Hero() {
         </motion.a>
 
         {/* 2. Heading */}
-        <motion.h2 variants={itemVariants}>
+        <h2 className={styles.fadeUp} style={{ animationDelay: '0.15s' }}>
           i hate design
-        </motion.h2>
+        </h2>
 
         {/* 3. Paragraph */}
-        <motion.div
-          className={styles.experiences}
-          variants={itemVariants}
+        <div
+          className={`${styles.experiences} ${styles.fadeUp}`}
+          style={{ animationDelay: '0.3s' }}
         >
-          <motion.div
-            variants={itemVariants}
-            className={styles.whennot}
-          >
+          <div className={styles.whennot}>
             <span className={styles.whennotside}>if it</span>
             <span className={styles.whennotmain}>
               <TextType
@@ -76,44 +47,45 @@ export default function Hero() {
               />
             </span>
             <span className={styles.whennotside}>and so I</span>
-          </motion.div>
-        </motion.div>
-        <motion.div
-          className={styles.cardrow}
-          variants={itemVariants}>
+          </div>
+        </div>
+        <div
+          className={`${styles.cardrow} ${styles.fadeUp}`}
+          style={{ animationDelay: '0.45s' }}
+        >
           <Card
             bgColor="#D6E5BE"
-            image="'/aditatdod.webp'"
+            image="'/aditatdod-card.webp'"
             text="studied Bachelor of Design at DTU for 4 years"
             rotation={12.44}
           />
           <Card
             bgColor="#FAE1A7"
-            image="'/exp.webp'"
+            image="'/exp-card.webp'"
             text="designed for 1 Cr+  users across fintech, e-commerce & OTT"
             rotation={-3.89}
           />
           <Card
             bgColor="#FFCBE1"
-            image="'/comps.webp'"
+            image="'/comps-card.webp'"
             text="got recognized at leading design competitions "
             rotation={7.24}
           />
           <Card
             bgColor="#DCCCEA"
-            image="'/dtu.webp'"
+            image="'/dtu-card.webp'"
             text="discussed my work with design experts from IITs"
             rotation={-9.7}
           />
 
-        </motion.div>
-        <motion.p
-          variants={itemVariants}
-          className={styles.tagline}
+        </div>
+        <p
+          className={`${styles.tagline} ${styles.fadeUp}`}
+          style={{ animationDelay: '0.6s' }}
         >
           only to end up...
-        </motion.p>
-      </motion.div>
+        </p>
+      </div>
     </div>
   );
 }

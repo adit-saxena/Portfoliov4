@@ -1,25 +1,11 @@
-'use client';
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import styles from '../page.module.css';
 
-export default function AnimatedCard({ children, delay = 0 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -100px 0px' });
-
+// Rises in as it scrolls into view and lifts on hover, both in CSS, so the
+// card is in the page's HTML and shows without waiting for JavaScript.
+export default function AnimatedCard({ children }) {
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{
-        duration: 0.6,
-        ease: "easeOut"
-      }}
-      whileHover={{
-        y: -10,
-      }}
-    >
-      {children}
-    </motion.div>
+    <div className={styles.reveal}>
+      <div className={styles.revealHover}>{children}</div>
+    </div>
   );
 }

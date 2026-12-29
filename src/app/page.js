@@ -9,13 +9,14 @@ import styles from './page.module.css';
 import dynamic from 'next/dynamic';
 
 // Dynamic imports with loading states as per edit
-const Footer = dynamic(() => import('./components/Footer/footer2'), { loading: () => <p>Loading Footer...</p> });
+import Footer from './components/Footer/footer2';
 const Loader = dynamic(() => import('./components/Loader/loader.js'), { ssr: false }); // Kept original Loader dynamic import
-const AnimatedCard = dynamic(() => import('./components/AnimatedCard'), { ssr: false });
-const ProjectCard = dynamic(() => import('./components/ProjectCard/ProjectCard.jsx'), { ssr: false });
-const WorkNew = dynamic(() => import('./components/worknew'), { loading: () => <p>Loading Project...</p> }); // Redefined with loading
-const SideProjectCard = dynamic(() => import('./components/SideProjectCard/SideProjectCard'), { loading: () => <p>Loading Side Project...</p> }); // Redefined with loading
-const ArchiveList = dynamic(() => import('./components/ArchiveList/ArchiveList'), { loading: () => <p>Loading Archive...</p> }); // Redefined with loading
+// Imported directly (not dynamic) so the cards are in the page's HTML and
+// show before JavaScript runs.
+import AnimatedCard from './components/AnimatedCard';
+import WorkNew from './components/worknew';
+import SideProjectCard from './components/SideProjectCard/SideProjectCard';
+import ArchiveList from './components/ArchiveList/ArchiveList';
 const ConstructionModal = dynamic(() => import('./components/ConstructionModal/ConstructionModal'), { ssr: false }); // Added ConstructionModal import
 const NDAPasswordModal = dynamic(() => import('./components/NDAPasswordModal/NDAPasswordModal'), { ssr: false });
 
@@ -262,10 +263,10 @@ export default function Home() {
       <section className={styles.work}>
         {/* Main Projects Loop */}
         {mainProjects.map((project, index) => (
-          <AnimatedCard key={project.id} delay={index * 0.1}>
+          <AnimatedCard key={project.id}>
             <motion.div
               id={`project-${project.ProjectName.replace(/\s+/g, '-')}`}
-              initial={index === 0 ? { opacity: 0, y: 200, scale: 1 } : {}}
+              initial={index === 0 ? { opacity: 1, y: 0, scale: 1 } : {}}
               animate={index === 0 ? {
                 opacity: 1,
                 y: [0, -5, 0],

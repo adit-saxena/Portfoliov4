@@ -12,18 +12,13 @@ export default function Header({ BGColor, DSColor }) {
         boxShadow: DSColor ? `0px 1px 0px ${DSColor}` : 'none',
       }}
     >
-      <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1}}
-      transition={{ duration: 1 }}>
+      <div className={styles.fadeIn}>
       <p>
         <i>Hi! I'm </i><b>Adit Saxena</b>
       </p>
-      </motion.div>
+      </div>
       <motion.div
-      initial={{ opacity: 0, scale:1 }}
-      animate={{ opacity: 1, scale:1 }}
-      transition={{ duration: 1 }}
+      className={styles.fadeIn}
       whileHover={{
         scale: 1.1,
         transition: { duration: 0.2 },
