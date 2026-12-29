@@ -21,32 +21,6 @@ const NDAPasswordModal = dynamic(() => import('./components/NDAPasswordModal/NDA
 
 const mainProjects = [
   {
-    id: 0,
-    Tag1: "Fintech",
-    Tag2: "Data-Led Research",
-    Tag3: "Forms · Validation",
-    ProjectName: "KredX",
-    OneLiner: "Refining ₹20,000 crore worth of payments for 40+ businesses",
-    Description: "Turned a bulk-upload-and-pray spreadsheet into a validated real-time entry flow, after an RBI mandate pushed upload volume up 14x and failures to ~83%.",
-    Url: "/ExpressCover.jpg",
-    PageUrl: "/kredx-express",
-    backgroundColor: "#004c6dff",
-    isExternal: false
-  },
-  {
-    id: 1, // Added id
-    Tag1: "Fintech",
-    Tag2: "B2B",
-    Tag3: "IDP · Workflow",
-    ProjectName: "KredX",
-    OneLiner: "Cutting factoring unit creation time by 56%",
-    Description: "Replaced a fragile CSV + ZIP upload process with direct PDF upload and IDP auto-extraction — removing the manual steps that were costing corporate treasury teams 9 minutes per submission.",
-    Url: "/KredXCover.webp", // Reuse valid existing image as placeholder
-    PageUrl: "/kredx",
-    backgroundColor: "#003E7E",
-    isExternal: false
-  },
-  {
     id: 6,
     Tag1: "A/B Testing",
     Tag2: "User Interviews",
@@ -60,6 +34,19 @@ const mainProjects = [
     isExternal: false
   },
   {
+    id: 0,
+    Tag1: "Fintech",
+    Tag2: "Data-Led Research",
+    Tag3: "Forms · Validation",
+    ProjectName: "KredX",
+    OneLiner: "Refining ₹20,000 crore worth of payments for 40+ businesses",
+    Description: "Turned a bulk-upload-and-pray spreadsheet into a validated real-time entry flow, after an RBI mandate pushed upload volume up 14x and failures to ~83%.",
+    Url: "/ExpressCover.jpg",
+    PageUrl: "/kredx-express",
+    backgroundColor: "#004c6dff",
+    isExternal: false
+  },
+  {
     id: 2, // Added id
     Tag1: "Engagement 📈",
     Tag2: "Wireframing",
@@ -70,6 +57,19 @@ const mainProjects = [
     Url: "/StageWorksAnimations.webm",
     PageUrl: "/stage",
     backgroundColor: "#420e0eff",
+    isExternal: false
+  },
+  {
+    id: 1, // Added id
+    Tag1: "Fintech",
+    Tag2: "B2B",
+    Tag3: "IDP · Workflow",
+    ProjectName: "KredX",
+    OneLiner: "Cutting factoring unit creation time by 56%",
+    Description: "Replaced a fragile CSV + ZIP upload process with direct PDF upload and IDP auto-extraction — removing the manual steps that were costing corporate treasury teams 9 minutes per submission.",
+    Url: "/KredXCover.webp", // Reuse valid existing image as placeholder
+    PageUrl: "/kredx",
+    backgroundColor: "#003E7E",
     isExternal: false
   },
   {
